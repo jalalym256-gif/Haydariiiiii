@@ -1,0 +1,92 @@
+/* ========== ALFAJR — طراحی جدید ==========
+   هویت: متر خیاطی. نوار زردِ مترکشی بالای هر جدول، تنها عنصر پررنگ طراحیه؛ بقیه آروم و منظم.
+   رنگ‌ها همه توکن هستن (theme.css برای حالت تاریک/کلاسیک بازنویسی‌شون می‌کنه). */
+
+:root {
+    --bg: #E7ECEF;
+    --panel: #FFFFFF;
+    --panel-2: #F3F6F8;
+    --field: #FFFFFF;
+    --text: #14212E;
+    --muted: #5A6B7B;
+    --line: #CBD5DC;
+    --ink: #17324D;
+    --ink-2: #23476E;
+    --on-ink: #FFFFFF;
+    --chip: #E3ECF5;
+    --chip-text: #17324D;
+    --tape: #F2B63C;
+    --tape-ink: #4A3600;
+    --btn: #17324D;
+    --on-btn: #FFFFFF;
+    --ok: #1B7F55;
+    --bad: #B93434;
+    --warn: #A86A0A;
+    --focus: #2F7BD0;
+    --shadow: 0 1px 2px rgba(20, 33, 46, .08), 0 6px 18px rgba(20, 33, 46, .06);
+    --radius: 10px;
+    --font: 'Vazirmatn', 'IRANSans', 'Noto Naskh Arabic', 'Noto Sans Arabic', 'Geeza Pro', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.container {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 16px 16px 40px;
+}
+
+/* ===== نوار مترکشی (عنصر ماندگار طراحی) ===== */
+.tape {
+    display: block;
+    height: 10px;
+    background:
+        linear-gradient(to left, var(--tape-ink) 1px, transparent 1px) 0 100% / 30px 10px repeat-x,
+        linear-gradient(to left, var(--tape-ink) 1px, transparent 1px) 0 100% / 6px 5px repeat-x,
+        var(--tape);
+}
+
+/* ===== دکمه‌ها ===== */
+.btn-primary, .btn-secondary, .btn-success, .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: background-color .15s, border-color .15s, transform .08s;
+}
+.btn-primary   { background: var(--btn); color: var(--on-btn); }
+.btn-success   { background: var(--ok);  color: #fff; }
+.btn-danger    { background: transparent; color: var(--bad); border-color: var(--bad); }
+.btn-secondary { background: var(--panel); color: var(--text); border-color: var(--line); }
+.btn-primary:hover   { filter: brightness(1.12); }
+.btn-success:hover   { filter: brightness(1.1); }
+.btn-secondary:hover { background: var(--panel-2); border-color: var(--muted); }
+.btn-danger:hover    { background: var(--bad); color: #fff; }
+.btn-primary:active, .btn-success:active, .btn-secondary:active, .btn-danger:active { transform: translateY(1px); }
